@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TwinShield AI | VoidX</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+#scanner input[type=url], #scanner input[type=file] {width:100%;height:auto;padding:12px;margin:12px 0;background:#08111f;color:#e5edf8;border:1px solid #31546a;border-radius:8px;font:inherit}
+#scanner input[type=file]::file-selector-button {background:#45e6ca;color:#06251f;border:0;border-radius:5px;padding:8px;cursor:pointer}
+#scanner input[type=checkbox] {width:18px;height:18px;flex-shrink:0}
+#scanner label {display:flex;align-items:center;gap:10px;margin:12px 0}
+#scanner .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#scanner article {min-width:0;overflow-wrap:anywhere}
+#scanner button {width:100%;margin:10px 0}
+#scanner button:disabled {opacity:.6;cursor:wait}
+#scanstatus {padding:12px;border:1px solid #31546a;border-radius:8px;color:#45e6ca}
+#scanresults article {border-left:3px solid #45e6ca}
+.hero .button {margin:4px 8px 4px 0}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#home">◈ TwinShield <b>AI</b>
+</a>
+<nav>
+<a href="#scanner">Website Analyzer</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#network">Network</a>
+<a href="#learn">Learn</a>
+<a href="#reports">Reports</a>
+<a href="#pricing">Plans</a>
+</nav>
+</header>
+<main>
+<section id="home" class="hero">
+<span class="tag">TEAM VOIDX · CYBERSECURITY LAB</span>
+<h1>Learn. Test.<br>
+<em>Improve.</em>
+</h1>
+<p>Understand cybersecurity risks and test improvements in a safe virtual network.</p>
+<a class="button" href="#scanner">Analyze your website →</a> <a class="button" href="#dashboard">Launch virtual lab →</a>
+<p class="muted">Virtual lab and limited website security checks</p>
+</section>
+<section id="scanner">
+<h2>Website Security Analyzer</h2>
+<p>Review your own website source code or public HTTPS configuration. No uploaded code is executed.</p>
+<div class="cards">
+<article>
+<h3>Upload website ZIP</h3>
+<form id="zipform">
+<input type="file" name="website" accept=".zip" required>
+<button>Analyze source code</button>
+</form>
+<small>10 MB maximum; source files only.</small>
+</article>
+<article>
+<h3>Check website URL</h3>
+<form id="urlform">
+<input id="siteurl" type="url" placeholder="https://example.com" required>
+<label>
+<input id="permission" type="checkbox" required> I own or have permission to assess this website.</label>
+<button>Check HTTPS website</button>
+</form>
+</article>
+</div>
+<h3>Security analysis results</h3>
+<p id="scanstatus" role="status">Waiting for website submission...</p>
+<div id="scanresults" aria-live="polite">
+</div>
+<p class="muted">Findings are potential risks, not proof of a vulnerability or guarantee of security. Public HTTPS URLs only; for local websites, upload a ZIP.</p>
+</section>
+<section id="dashboard">
+<h2>Security dashboard</h2>
+<label>Choose scenario <select id="scenario">{% for s in scenarios %}<option>{{s}}</option>{% endfor %}</select>
+</label>
+<div class="stats">
+<article>Baseline score<strong id="before">—</strong>
+</article>
+<article>What-If score<strong id="after">—</strong>
+</article>
+<article>Remaining risks<strong id="count">—</strong>
+</article>
+</div>
+<div class="meter">
+<div id="bar">
+</div>
+</div>
+<p id="status" role="status">
+</p>
+</section>
+<section id="network">
+<h2>Virtual network builder</h2>
+<p class="muted">Add or remove virtual devices. Security controls below represent the network-wide configuration; device counts do not change the score.</p>
+<div class="toolbar">
+<select id="device">
+<option>Computer</option>
+<option>Server</option>
+<option>Firewall</option>
+<option>Router</option>
+</select>
+<button id="add">Add device</button>
+<button id="remove">Remove last</button>
+</div>
+<svg id="map" viewBox="0 0 700 300" aria-label="Virtual network topology">
+</svg>
+<h3>What-If security controls</h3>
+<div id="controls" class="controls">
+</div>
+<button id="reset">Reset scenario</button> <button id="save">Save progress report</button>
+</section>
+<section>
+<h2>Risk assessment & AI assistant</h2>
+<div id="risks">
+</div>
+<article>
+<h3>Security explanation</h3>
+<p id="explanation">Select Explain on a risk to learn more.</p>
+<small id="source">
+</small>
+</article>
+</section>
+<section id="learn">
+<h2>Learning centre</h2>
+<div class="cards">{% for key,title,points,fix in rules %}<article>
+<h3>{{title}}</h3>
+<p>{{fix}}</p>
+<small>Rule weight: {{points}} points</small>
+</article>{% endfor %}</div>
+</section>
+<section id="reports">
+<h2>Progress reports</h2>
+<button id="refresh">Refresh reports</button> <button id="download">Download CSV</button>
+<div id="history">
+</div>
+</section>
+<section id="pricing">
+<h2>Proposed plans</h2>
+<div class="cards">
+<article>
+<h3>Free</h3>
+<p>Basic learning and assessments.</p>
+</article>
+<article>
+<h3>Student</h3>
+<p>More scenarios and learning features.</p>
+</article>
+<article>
+<h3>Business</h3>
+<p>Advanced assessments and reports.</p>
+</article>
+</div>
+<p class="muted">Concept plans only. No payments or subscriptions are collected.</p>
+</section>
+</main>
+<footer>© Team VoidX · TwinShield AI · Educational prototype</footer>
+<script>window.RULES={{rules|tojson}};window.SCENARIOS={{scenarios|tojson}};</script>
+<script src="/static/app.js">
+</script>
+<script src="/static/analyzer.js">
+</script>
+</body>
+</html>
